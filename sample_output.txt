@@ -1,0 +1,15 @@
+WATER JUG PROBLEM USING BREADTH-FIRST SEARCH
+Jug A capacity: 4 litres
+Jug B capacity: 3 litres
+Target: exactly 2 litres in either jug
+
+Solution (shortest path found by BFS):
+Step | Operation                  | Jug A | Jug B
+-------------------------------------------------------
+   0 | Start                      |     0 |     0
+   1 | Fill Jug B                 |     0 |     3
+   2 | Pour Jug B into Jug A      |     3 |     0
+   3 | Fill Jug B                 |     3 |     3
+   4 | Pour Jug B into Jug A      |     4 |     2
+
+Target reached successfully!
