@@ -19,7 +19,7 @@ def winner(board, mark):
 
 
 def computer_move(board):
-    # First, take a winning move if available.
+    # Win if possible.
     for i in range(9):
         if board[i] == str(i + 1):
             board[i] = "O"
@@ -27,7 +27,7 @@ def computer_move(board):
                 return
             board[i] = str(i + 1)
 
-    # Otherwise block the human's winning move.
+    # Block the human's immediate win.
     for i in range(9):
         if board[i] == str(i + 1):
             board[i] = "X"
@@ -36,7 +36,7 @@ def computer_move(board):
                 return
             board[i] = str(i + 1)
 
-    # Prefer the center, then corners, then any free square.
+    # Prefer center, corners, then remaining squares.
     for i in [4, 0, 2, 6, 8, 1, 3, 5, 7]:
         if board[i] == str(i + 1):
             board[i] = "O"
@@ -46,36 +46,38 @@ def computer_move(board):
 def main():
     board = [str(i) for i in range(1, 10)]
     print("Tic-Tac-Toe: You are X; computer is O.")
-    show_board(board)
 
-    for turn in range(9):
-        if turn % 2 == 0:
-            try:
-                position = int(input("Choose a square (1-9): ")) - 1
-            except ValueError:
-                print("Enter a number from 1 to 9.")
-                continue
-            if position not in range(9) or board[position] in ("X", "O"):
-                print("That square is not available. Try again.")
-                continue
-            board[position] = "X"
-        else:
-            computer_move(board)
-            print("Computer played.")
-
+    while True:
         show_board(board)
+        try:
+            position = int(input("Choose a square (1-9): ")) - 1
+        except ValueError:
+            print("Please enter a number from 1 to 9.")
+            continue
+
+        if position not in range(9) or board[position] in ("X", "O"):
+            print("That square is not available. Try again.")
+            continue
+
+        board[position] = "X"
         if winner(board, "X"):
+            show_board(board)
             print("Congratulations! You win.")
-            return
-        if winner(board, "O"):
-            print("Computer wins. Try again!")
-            return
+            break
         if all(cell in ("X", "O") for cell in board):
+            show_board(board)
             print("It is a draw.")
-            return
-        # Keep the same player after invalid input.
-        if turn % 2 == 0:
-            pass
+            break
+
+        computer_move(board)
+        if winner(board, "O"):
+            show_board(board)
+            print("Computer wins. Try again!")
+            break
+        if all(cell in ("X", "O") for cell in board):
+            show_board(board)
+            print("It is a draw.")
+            break
 
 
 if __name__ == "__main__":
